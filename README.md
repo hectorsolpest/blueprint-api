@@ -4,18 +4,16 @@ Una plantilla de Laravel preconfigurada para desarrollar APIs RESTful con autent
 
 ## 🚀 Características
 
-- **Laravel 12** - El framework PHP más elegante
-- **Sanctum** - Sistema de autenticación para APIs y SPA
+- **Laravel 12** - El mejor framework 😉
+- **Sanctum** - Sistema de autenticación
 - **Laravel Blueprint** - Generador de código desde esquemas
-- **API RESTful** - Estructura lista para desarrollo de APIs
-- **Migraciones y Seeders** - Base de datos preconfigurada
+- **Migraciones y Seeders** - Base de datos preconfigurada con un usuario admin
 
 ## 📋 Prerrequisitos
 
 - PHP 8.1 o superior
 - Composer
 - MySQL/PostgreSQL/SQLite
-- Node.js (opcional, para assets)
 
 ## ⚡ Instalación Rápida
 
@@ -65,7 +63,7 @@ Laravel Blueprint es una herramienta que genera código Laravel (modelos, migrac
 
 ### Ejemplo de esquema Blueprint
 
-Crea un archivo `draft.yaml` en la raíz del proyecto:
+En el archivo `draft.yaml` en la raíz del proyecto:
 
 ```yaml
 models:
@@ -115,72 +113,6 @@ php artisan blueprint:build --dry-run
 - ✅ **Seeders** para datos de prueba
 - ✅ **Requests** de validación
 
-## 🔐 Autenticación con Sanctum
-
-### Configuración
-
-Las rutas de autenticación ya están configuradas en `routes/api.php`:
-
-```php
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
-Route::get('/user', [AuthController::class, 'user'])->middleware('auth:sanctum');
-```
-
-### Uso en cliente
-
-**Registro:**
-```bash
-curl -X POST http://localhost:8000/api/register \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -d '{"name":"Usuario","email":"user@test.com","password":"password","password_confirmation":"password"}'
-```
-
-**Login:**
-```bash
-curl -X POST http://localhost:8000/api/login \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -d '{"email":"user@test.com","password":"password"}'
-```
-
-**Acceso protegido:**
-```bash
-curl -X GET http://localhost:8000/api/user \
-  -H "Authorization: Bearer [token]" \
-  -H "Accept: application/json"
-```
-
-## 📁 Estructura del Proyecto
-
-```
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/   # Controladores de la API
-│   │   └── Resources/     # API Resources
-│   ├── Models/           # Modelos Eloquent
-│   └── Providers/        # Service Providers
-├── database/
-│   ├── factories/        # Factories para testing
-│   ├── migrations/       # Migraciones de BD
-│   └── seeders/         # Seeders de datos
-├── routes/
-│   └── api.php          # Rutas de la API
-└── draft.yaml           # Esquema Blueprint
-```
-
-## 🧪 Testing
-
-```bash
-# Ejecutar tests
-php artisan test
-
-# Ejecutar tests con cobertura
-php artisan test --coverage
-```
-
 ## 📚 Documentación Oficial
 
 - [Laravel Documentation](https://laravel.com/docs)
@@ -195,15 +127,7 @@ php artisan test --coverage
 3. Revisar y ajustar código generado si es necesario
 4. Ejecutar migraciones: `php artisan migrate`
 5. Desarrollar lógica de negocio específica
-6. Testear endpoints con Postman/Insomnia
-
-## 🤝 Contribución
-
-1. Fork el proyecto
-2. Crear una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abrir un Pull Request
+6. Testear endpoints
 
 ## 📄 Licencia
 
